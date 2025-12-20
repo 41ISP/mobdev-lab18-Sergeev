@@ -1,7 +1,10 @@
 import { products } from './data';
 import './App.css';
 import ProductList from './Components/ProductList';
+import ProductStats from './Components/ProductStats';
 import CategoryFilter from './Components/CategoryFilter';
+import PriceTag from './Components/PriceTag';
+import StockIndicator from './Components/StockIndicator';
 
 const App = () => {
   // Получаем уникальные категории из всех товаров
@@ -27,6 +30,12 @@ const App = () => {
         activeCategory={activeCategory}
       />
       
+<ProductStats products={products} />
+
+<PriceTag price={products.price}/>
+
+<StockIndicator stockCount={products.inStock ? 1 : 0} />
+
       <ProductList 
         products={filteredProducts}
         title="Наши товары"
