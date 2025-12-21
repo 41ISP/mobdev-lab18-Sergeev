@@ -2,6 +2,7 @@ import './ProductCard.css';
 import Badge from './Badge';
 import Rating from './Rating';
 
+
 const ProductCard = ({ product }) => {
   return (
     <div className="product-card">
@@ -11,6 +12,7 @@ const ProductCard = ({ product }) => {
           alt={product.name} 
           className="product-image"
         />
+        
         {!product.inStock && (
           <div className="out-of-stock-overlay">
             Нет в наличии
@@ -27,7 +29,10 @@ const ProductCard = ({ product }) => {
         <p className="product-description">{product.description}</p>
         
         <Rating value={product.rating} />
-        
+
+   
+
+
         <div className="product-footer">
           <span className="product-price">
             {product.price.toLocaleString()} ₽
